@@ -46,4 +46,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    public function tasks()
+    {
+        return $this->hasMany(Task::class, "user_id", "id");
+    }
+    public function assignedTasks()
+    {
+        return $this->hasMany(Task::class, "assignee_id");
+    }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }
